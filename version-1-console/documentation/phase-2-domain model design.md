@@ -27,12 +27,13 @@ This model covers the current project scope while avoiding unnecessary complexit
 
 **Purpose:** Represents an inventory item whose details and available quantity are managed by the system.
 
-| Attribute      |                 Description                      | ----------------------------------------------------------------------------- |
+| Attribute      |                 Description                      | 
+|-------------------------------------------------------------------|
 | `productId`    | Unique identifier for the product.               |
 | `name`         | Name of the product.                             |
 | `price`        | Unit price of the product; must not be negative. |
 | `currentStock` | Current available quantity; must not be negative.|
-| `reorderLevel` | Quantity threshold used to identify low-stock products; must not be negative.                                     |
+| `reorderLevel` | Quantity threshold used to identify low-stock pro-ducts; must not be negative.                                     |
 | `categoryId`   | Reference to the category to which the product belongs.                                                            |
 | `active`       | Indicates whether the product is active or deactivated.                                                        |
 
@@ -139,13 +140,12 @@ This model covers the current project scope while avoiding unnecessary complexit
 
 ### Relationship Summary
 
-```text
 Category  1 -------- 0..* Product
 
 Product  1 -------- 0..* StockTransaction
 
 User     1 -------- 0..* StockTransaction
-```
+
 
 These relationships describe the logical domain model. Their implementation as primary keys, foreign keys, and constraints will be defined in Phase 3.
 
@@ -188,7 +188,7 @@ The following concepts are intentionally excluded from the initial domain model:
 
 | Concept         | Reason                                             |
 ------------------------------------------------------------------------
-| Role            | The system uses two predefined role values; a separate entity is not currently necessary.                            |
+| Role            | The system uses two predefined role values; a separate entity is not currently  necessary.                            |
 | Login           | Login is an operation, not a persistent business entity.                                                                |
 | Report          | Reports are generated from product and transaction data.                                                                  |
 | Dashboard       | A user-interface feature rather than a core domain entity.                                                                |

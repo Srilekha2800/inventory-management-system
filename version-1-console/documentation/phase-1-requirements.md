@@ -10,22 +10,23 @@ The **Inventory Management System** is a backend application designed to help sm
 
 The initial version will be developed as a **console-based Java application** with **MySQL** as the persistent database.
 
-The project is being developed progressively to establish a practical understanding of Java backend development and backend architecture. The initial implementation will use Core Java, MySQL, and JDBC. A future version may be migrated to **Spring Boot** and exposed through REST APIs for frontend integration.
+The project is being developed progressively to establish a practical understanding of Java backend development and backend architecture. The initial implementation will use Core Java, MySQL, and JDBC. A future version will be migrated to **Spring Boot** and exposed through REST APIs for frontend integration.
 
-### Initial Technology Stack
+# Initial Technology Stack
 
 * Java 21
 * Core Java
 * MySQL
 * JDBC
 
-### Planned Technologies
+# Planned Technologies
 
+* Maven
 * Spring Boot
 * Spring Data JPA / Hibernate
 * REST APIs
 * Frontend integration
-
+* Postman
 ---
 
 ## 2. Problem Statement
@@ -61,32 +62,32 @@ The project will also demonstrate practical implementation of object-oriented pr
 
 ## 4.1 Product Management
 
-The system will support:
+The system will support to:
 
-* Adding products.
-* Viewing products.
-* Searching products.
-* Updating product information.
-* Deactivating products.
+* Add products.
+* View products.
+* Search products.
+* Update product information.
+* Deactivate products.
 
 ## 4.2 Category Management
 
-The system will support:
+The system will support to:
 
-* Adding categories.
-* Viewing categories.
-* Updating categories.
-* Deactivating categories where required.
+* Add categories.
+* View categories.
+* Update categories.
+* Deactivate categories where required.
 
 ## 4.3 Inventory Management
 
-The system will support:
+The system will support to:
 
-* Viewing current stock.
-* Performing stock-in operations.
-* Performing stock-out operations.
-* Viewing stock transaction history.
-* Identifying low-stock products.
+* View current stock.
+* Perform stock-in operations.
+* Perform stock-out operations.
+* View stock transaction history.
+* Identify low-stock products.
 
 ## 4.4 User Management
 
@@ -374,17 +375,8 @@ The application shall separate:
 
 The planned architecture is:
 
-```text
-Console / UI
-     ↓
-Service Layer
-     ↓
-DAO Layer
-     ↓
-JDBC
-     ↓
-MySQL
-```
+Console / UI -> Service Layer -> DAO Layer -> JDBC -> MySQL
+
 
 ## NFR-05 — Usability
 
@@ -447,7 +439,6 @@ Inventory operations will follow a controlled backend workflow.
 
 ### Stock-In
 
-```text
 User Request
      ↓
 Validate Input
@@ -461,11 +452,10 @@ Create Stock Transaction
 Commit Transaction
      ↓
 Return Result
-```
+
 
 ### Stock-Out
 
-```text
 User Request
      ↓
 Validate Input
@@ -481,7 +471,7 @@ Create Stock Transaction
 Commit Transaction
      ↓
 Return Result
-```
+
 
 If an inventory operation fails, the system shall prevent an inconsistent stock state.
 
@@ -491,7 +481,7 @@ If an inventory operation fails, the system shall prevent an inconsistent stock 
 
 The application will follow a layered architecture.
 
-```text
+
 Console / UI
      ↓
 Service Layer
@@ -501,7 +491,7 @@ DAO Layer
 JDBC
      ↓
 MySQL
-```
+
 
 ### Console / UI Layer
 
@@ -545,7 +535,7 @@ The architecture will be implemented progressively as the project develops.
 
 The project will be developed incrementally through the following stages:
 
-```text
+
 Requirements
      ↓
 Domain Model Design
@@ -575,7 +565,7 @@ Testing
 Refactoring
      ↓
 Spring Boot REST API
-```
+
 
 Each stage will build upon the previous stage while keeping the implementation manageable and maintainable.
 
