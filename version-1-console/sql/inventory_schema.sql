@@ -2,6 +2,7 @@ CREATE DATABASE inventory_management;
 
 USE inventory_management;
 
+-- Categories schema
 CREATE TABLE categories (
 	category_id INT AUTO_INCREMENT PRIMARY KEY,
     name VARCHAR(100) NOT NULL UNIQUE,
@@ -9,7 +10,7 @@ CREATE TABLE categories (
     active BOOLEAN NOT NULL DEFAULT TRUE
 );
 
-
+-- users schema
 CREATE TABLE users (
 	user_id INT AUTO_INCREMENT PRIMARY KEY,
     username VARCHAR(100) NOT NULL UNIQUE,
@@ -20,6 +21,7 @@ CREATE TABLE users (
     CHECK (role IN ('ADMIN', 'EMPLOYEE'))
 );
 
+-- products schema
 CREATE TABLE products (
     product_id INT AUTO_INCREMENT PRIMARY KEY,
     product_name VARCHAR(150) NOT NULL,
@@ -44,7 +46,7 @@ CREATE TABLE products (
 );
 
 
-
+-- stock transactions schema
 CREATE TABLE stock_transactions (
     transaction_id INT AUTO_INCREMENT PRIMARY KEY,
     product_id INT NOT NULL,
