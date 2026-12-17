@@ -15,9 +15,4 @@ out/
 # OS files
 .DS_Store
 Thumbs.db
-# Java compiled files
-out/
-*.class
 
-# Version 1 output
-version-1-console/out/
