@@ -3,6 +3,8 @@ package com.inventory.menu;
 
 import java.util.Scanner;
 
+import com.inventory.util.InputHelper;
+
 public class MainMenu {
 
     private Scanner sc;
@@ -29,7 +31,7 @@ public class MainMenu {
 
                 case 2:
                     CategoryMenu categoryMenu = new CategoryMenu(sc);
-                    categoryMenu.start();
+                    categoryMenu.showMenu();
                     break;
 
                 case 3:

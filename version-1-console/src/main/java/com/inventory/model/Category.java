@@ -3,12 +3,20 @@ package com.inventory.model;
 
 public class Category {
 
-    private int categoryId;
-    private String categoryName;
-    private String description;
-    private boolean active;
+    private final int categoryId;
+    private final String categoryName;
+    private final String description;
+    private final boolean active;
 
-    // Constructor
+
+
+    // Constructor for a new category
+    public Category(String categoryName, String description)
+    {
+        this(0, categoryName, description,true);
+    }
+
+    // Constructor for an existing category
     public Category(int categoryId, String categoryName,
                     String description, boolean active) {
 
@@ -31,27 +39,14 @@ public class Category {
         return categoryName;
     }
 
-    public void setCategoryName(String categoryName) {
-        validateCategoryName(categoryName);
-        this.categoryName = categoryName;
-    }
-
     // Description
     public String getDescription() {
         return description;
     }
 
-    public void setDescription(String description) {
-        this.description = description;
-    }
-
     // Active Status
     public boolean isActive() {
         return active;
-    }
-
-    public void setActive(boolean active) {
-        this.active = active;
     }
 
     // Validation methods
@@ -64,18 +59,20 @@ public class Category {
     }
 
     private void validateCategoryId(int categoryId) {
-        if (categoryId <= 0) {
+        if (categoryId < 0) {
             throw new IllegalArgumentException(
-                "Category ID must be greater than zero."
+                "Category ID must be positive."
             );
         }
     }
 
     @Override
     public String toString() {
-        return "Category ID: " + categoryId +
-               "\nCategory Name: " + categoryName +
-               "\nDescription: " + description +
-               "\nActive: " + active;
+        return "Category{" +
+                "categoryId=" + categoryId +
+                ", categoryName='" + categoryName + '\'' +
+                ", description='" + description + '\'' +
+                ", active=" + active +
+                '}';
     }
 }

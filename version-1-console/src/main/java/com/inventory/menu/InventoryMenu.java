@@ -3,6 +3,8 @@ package com.inventory.menu;
 
 import java.util.Scanner;
 
+import com.inventory.util.InputHelper;
+
 public class InventoryMenu {
 
     private Scanner sc;

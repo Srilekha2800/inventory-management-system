@@ -1,5 +1,5 @@
 
-package com.inventory.menu;
+package com.inventory.util;
 
 import java.util.Scanner;
 
