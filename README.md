@@ -1,42 +1,59 @@
-
 # Inventory Management System
 
-A console-based inventory management backend built with Java and MySQL.
+A Java-based, database-driven Inventory Management System developed using **Core Java, JDBC, MySQL, and Maven**. The project follows a modular, layered architecture to manage inventory operations while maintaining data consistency and separation of responsibilities.
 
-This project is being developed as a practical learning project to understand real-world Java backend development, backend architecture, database integration, business logic, and eventually Spring Boot REST API development.
+## Project Status
 
-## Current Status
+**Currently Implemented:** Category Management Module
 
-Phase 1 — Requirements & Project Documentation
+**In Progress:** JUnit Testing
 
-## Technology Stack
+**Planned Modules:** Product Management, Stock Transactions, and Role-Based Access Control.
 
-- Java 21
-- Core Java
-- MySQL
-- JDBC
-- Spring Boot — planned future version
+## Tech Stack
 
-## JDBC database configuration
+- **Programming Language:** Java 21
+- **Database:** MySQL
+- **Database Connectivity:** JDBC
+- **Build & Dependency Management:** Maven
+- **Testing:** JUnit 5 (In Progress)
+- **Version Control:** Git and GitHub
 
-The console application reads its database settings from environment variables. In
-PowerShell, set them in the same terminal before starting Java:
+## Implemented Features – Category Management
 
-```powershell
-$env:DB_URL = "jdbc:mysql://localhost:3306/database_name"
-$env:DB_USERNAME = "your_mysql_username"
-$env:DB_PASSWORD = "your_mysql_password"
-```
+The Category Management module supports:
 
-Run the connection check from `version-1-console` with:
+- **Add Category:** Create categories with a name and optional description.
+- **View Categories:** Retrieve and display active categories from the database.
+- **Search Category:** Find categories using their unique ID.
+- **Update Category:** Modify category details with input validation.
+- **Deactivate Category:** Soft-deactivate categories instead of permanently deleting records.
+- **Duplicate Prevention:** Prevent duplicate category names.
+- **Relational Integrity:** Restrict category deactivation when active products are associated with it.
 
-```powershell
-mvn compile exec:java "-Dexec.mainClass=com.inventory.DBConnectionCheck"
-```
+## Application Architecture
 
-## Project Goal
+The application follows a layered architecture to separate responsibilities:
 
-To build an inventory management backend while learning how real-world backend systems are designed, structured, implemented, tested, and eventually exposed through REST APIs.
-=======
+- **Model Layer:** Represents category data.
+- **DAO Layer:** Handles database operations using JDBC and PreparedStatement.
+- **Service Layer:** Implements business logic and validation rules.
+- **Menu Layer:** Provides a console-based interface for user interaction.
+- **Utility Layer:** Manages database connectivity.
 
+Database resources are managed using Java's try-with-resources mechanism.
+
+
+## Testing
+
+JUnit 5 testing is currently in progress.
+
+Planned testing coverage includes:
+- Service-layer business logic and validation.
+- Category management operations.
+- Database integration and persistence.
+
+## Future Enhancements
+
+The console-based implementation serves as the foundation for a future Spring Boot version using Spring Data JPA/Hibernate and REST APIs, followed by frontend integration.
 
